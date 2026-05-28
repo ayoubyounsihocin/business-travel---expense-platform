@@ -342,8 +342,8 @@ export const mockBookings: any[] = [
     travelDate: '2026-06-12',
     cost: 1250,
     flightDetails: flightsData[1], // JFK -> LHR Business
-    travelerName: 'Hocine Youb',
-    travelerEmail: 'youhocin10@gmail.com',
+    travelerName: 'Alex Mercer',
+    travelerEmail: 'alex.mercer@corporate.com',
     department: 'Engineering',
     reason: 'On-site technical integration and team review',
     billingCode: 'ENG-UK-2026',
@@ -358,8 +358,8 @@ export const mockBookings: any[] = [
     endDate: '2026-06-16',
     cost: 1120, // 4 nights at $280
     hotelDetails: hotelsData[0], // The Shard Tower Hotel London
-    travelerName: 'Hocine Youb',
-    travelerEmail: 'youhocin10@gmail.com',
+    travelerName: 'Alex Mercer',
+    travelerEmail: 'alex.mercer@corporate.com',
     department: 'Engineering',
     reason: 'On-site technical integration and team review',
     billingCode: 'ENG-UK-2026',

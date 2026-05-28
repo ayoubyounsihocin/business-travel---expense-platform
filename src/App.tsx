@@ -22,8 +22,8 @@ export default function App() {
     }
     return {
       uid: 'portfolio-demo-user',
-      email: 'youhocin10@gmail.com',
-      name: 'Youhocin Hocine',
+      email: 'alex.mercer@corporate.com',
+      name: 'Alex Mercer',
       department: 'Executive Operations',
       role: 'manager'
     };
