@@ -1,0 +1,50 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "A user profile in Garde Travel, defining department, email, authorization role, and budget CAP metrics.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Unique identifier matching the user's Firebase Auth UID" },
+        "email": { "type": "string", "description": "The registered corporate email address of the user" },
+        "name": { "type": "string", "description": "Full name of the corporate professional" },
+        "department": { "type": "string", "description": "Corporate division, e.g. Engineering, Sales, Marketing" },
+        "role": { "type": "string", "description": "System role representing either traveler or manager access level" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "name", "department"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "A finalized air transit segment or hotel lodge contract journal entry stored in Firestore",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Primary custom book code" },
+        "userId": { "type": "string", "description": "Foreign link key to the registered booking user uid" },
+        "bookingType": { "type": "string", "enum": ["flight", "hotel"], "description": "Requisition category" },
+        "bookingDate": { "type": "string", "format": "date-time", "description": "When transaction was initiated" },
+        "travelDate": { "type": "string", "description": "Outbound departure date" },
+        "endDate": { "type": "string", "description": "Return target date or checkout day" },
+        "cost": { "type": "number", "description": "Total dollar charge of booking" },
+        "travelerName": { "type": "string" },
+        "travelerEmail": { "type": "string" },
+        "department": { "type": "string" },
+        "reason": { "type": "string" },
+        "billingCode": { "type": "string" },
+        "status": { "type": "string", "enum": ["Pending", "Approved", "Rejected"] },
+        "policyViolations": { "type": "array" }
+      },
+      "required": ["id", "bookingType", "cost", "travelerName", "travelerEmail", "status"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile definitions matching their auth context secure credentials"
+    },
+    "/bookings/{bookingId}": {
+      "schema": "Booking",
+      "description": "Unbiased ledger of flights and hotels requested by managers or travelers"
+    }
+  }
+}

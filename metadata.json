@@ -1,0 +1,6 @@
+{
+  "name": "Business Travel & Expense Platform",
+  "description": "An all-in-one business travel consulting, flight and hotel booking platform, featuring an AI travel advisor and real-time expense reporting dashboard for managers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
